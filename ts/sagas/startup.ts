@@ -139,7 +139,6 @@ import {
   waitForNavigatorServiceInitialization
 } from "../navigation/saga/navigation";
 import { checkShouldDisplaySendEngagementScreen } from "../features/pn/loginEngagement/sagas/checkShouldDisplaySendEngagementScreen";
-import { watchToyProfileSaga } from "../features/toyProfile/saga/fetch.ts";
 import { previousInstallationDataDeleteSaga } from "./installation";
 import {
   askMixpanelOptIn,
@@ -466,7 +465,6 @@ export function* initializeApplicationSaga(
 
   // Start watching for requests of refresh the profile
   yield* fork(watchProfileRefreshRequestsSaga, backendClient.getProfile);
-  yield* fork(watchToyProfileSaga, backendClient.getProfile);
 
   // Start watching for requests about session and support token
   yield* fork(
