@@ -139,7 +139,7 @@ import {
   waitForNavigatorServiceInitialization
 } from "../navigation/saga/navigation";
 import { checkShouldDisplaySendEngagementScreen } from "../features/pn/loginEngagement/sagas/checkShouldDisplaySendEngagementScreen";
-import { watchToyProfileSaga } from "../features/toyProfile/saga/fetch.ts";
+import { watchToyProfileSaga } from "../features/toyProfile/saga";
 import { previousInstallationDataDeleteSaga } from "./installation";
 import {
   askMixpanelOptIn,

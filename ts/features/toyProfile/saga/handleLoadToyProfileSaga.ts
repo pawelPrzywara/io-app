@@ -1,15 +1,14 @@
 import * as E from "fp-ts/lib/Either";
 import * as O from "fp-ts/lib/Option";
-import { call, put, takeLatest } from "typed-redux-saga/macro";
-import { getType } from "typesafe-actions";
+import { call, put } from "typed-redux-saga/macro";
 import { BackendClient } from "../../../api/backend.ts";
 import { ReduxSagaEffect, SagaCallReturnType } from "../../../types/utils.ts";
-import { ToyProfileResponse } from "../types";
 import { withRefreshApiCall } from "../../authentication/fastLogin/saga/utils";
 import { getToyProfileDetailsAction } from "../store/actions";
 import { getNetworkError } from "../../../utils/errors.ts";
+import { ToyProfileResponse } from "../types";
 
-export function* loadToyProfileSaga(
+export function* handleLoadToyProfileSaga(
   getProfile: ReturnType<typeof BackendClient>["getProfile"]
 ): Generator<
   ReduxSagaEffect,
@@ -41,14 +40,4 @@ export function* loadToyProfileSaga(
     yield* put(getToyProfileDetailsAction.failure(getNetworkError(err)));
   }
   return O.none;
-}
-
-export function* watchToyProfileSaga(
-  getProfile: ReturnType<typeof BackendClient>["getProfile"]
-): Iterator<ReduxSagaEffect> {
-  yield* takeLatest(
-    getType(getToyProfileDetailsAction.request),
-    loadToyProfileSaga,
-    getProfile
-  );
 }
