@@ -3,12 +3,13 @@ import { getType } from "typesafe-actions";
 
 import { ToyProfileResponse } from "../../types";
 import { getToyProfileDetailsAction } from "../actions";
+import { Action } from "../../../../store/actions/types.ts";
 
 export type ToyProfileState = pot.Pot<ToyProfileResponse, Error>; // forse era più corretto un RemoteValue, ma la traccia dice Pot
 
 export const toyProfileReducer = (
   state: ToyProfileState = pot.none,
-  action: any
+  action: Action
 ): ToyProfileState => {
   switch (action.type) {
     case getType(getToyProfileDetailsAction.request):
