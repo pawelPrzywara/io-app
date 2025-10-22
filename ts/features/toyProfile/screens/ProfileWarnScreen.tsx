@@ -4,17 +4,14 @@ import I18n from "i18next";
 import { IOScrollViewWithLargeHeader } from "../../../components/ui/IOScrollViewWithLargeHeader.tsx";
 import { IOScrollView } from "../../../components/ui/IOScrollView.tsx";
 import IOMarkdown from "../../../components/IOMarkdown";
-import { IOStackNavigationProp } from "../../../navigation/params/AppParamsList.ts";
-import { ToyProfileParamsList } from "../navigation/params.ts";
-import { SETTINGS_ROUTES } from "../../settings/common/navigation/routes.ts";
+import { useIONavigation } from "../../../navigation/params/AppParamsList.ts";
+import { TOY_PROFILE_ROUTES } from "../navigation/routes.ts";
 
-type Props = {
-  navigation: IOStackNavigationProp<ToyProfileParamsList, "PROFILE_WARN">;
-};
+export const ProfileWarnScreen = () => {
+  const navigation = useIONavigation();
 
-export const ProfileWarnScreen = ({ navigation }: Props) => {
   const onCancelPress = () => {
-    navigation.navigate(SETTINGS_ROUTES.PROFILE_MAIN);
+    navigation.navigate(TOY_PROFILE_ROUTES.PROFILE_MAIN);
   };
 
   const renderActionProps = (): ComponentProps<
@@ -29,7 +26,7 @@ export const ProfileWarnScreen = ({ navigation }: Props) => {
     secondary: {
       label: I18n.t("profile.toy.warn.buttons.continue"),
       onPress: () => {
-        navigation.navigate(SETTINGS_ROUTES.PROFILE_CONFIRM_DELETE);
+        navigation.navigate(TOY_PROFILE_ROUTES.PROFILE_CONFIRM_DELETE);
       },
       testID: "continueButtonTestID"
     }

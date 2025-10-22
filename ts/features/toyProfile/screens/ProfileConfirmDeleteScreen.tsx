@@ -4,8 +4,7 @@ import { useDispatch } from "react-redux";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { ListItemInfo, LoadingSpinner } from "@pagopa/io-app-design-system";
 import { IOScrollView } from "../../../components/ui/IOScrollView.tsx";
-import { IOStackNavigationProp } from "../../../navigation/params/AppParamsList.ts";
-import { ToyProfileParamsList } from "../navigation/params.ts";
+import { useIONavigation } from "../../../navigation/params/AppParamsList.ts";
 import { IOScrollViewWithLargeHeader } from "../../../components/ui/IOScrollViewWithLargeHeader.tsx";
 import { ProfileFields } from "../components/ProfileFields.tsx";
 import { useIOSelector } from "../../../store/hooks.ts";
@@ -13,14 +12,9 @@ import { userDataProcessingSelector } from "../../settings/common/store/selector
 import { UserDataProcessingChoiceEnum } from "../../../../definitions/backend/UserDataProcessingChoice.ts";
 import { upsertUserDataProcessing } from "../../settings/common/store/actions/userDataProcessing.ts";
 
-type Props = {
-  navigation: IOStackNavigationProp<
-    ToyProfileParamsList,
-    "PROFILE_CONFIRM_DELETE"
-  >;
-};
+export const ProfileConfirmDeleteScreen = () => {
+  const navigation = useIONavigation();
 
-export const ProfileConfirmDeleteScreen = ({ navigation }: Props) => {
   const dispatch = useDispatch();
 
   const deletePot = useIOSelector(

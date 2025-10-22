@@ -10,17 +10,14 @@ import { loadUserDataProcessing } from "../../settings/common/store/actions/user
 import { UserDataProcessingChoiceEnum } from "../../../../definitions/backend/UserDataProcessingChoice.ts";
 import { userDataProcessingSelector } from "../../settings/common/store/selectors/userDataProcessing.ts";
 import { UserDataProcessingStatusEnum } from "../../../../definitions/backend/UserDataProcessingStatus.ts";
-import { SETTINGS_ROUTES } from "../../settings/common/navigation/routes.ts";
-import { IOStackNavigationProp } from "../../../navigation/params/AppParamsList.ts";
-import { ToyProfileParamsList } from "../navigation/params.ts";
+import { useIONavigation } from "../../../navigation/params/AppParamsList.ts";
 import { ProfileFields } from "../components/ProfileFields.tsx";
 import { getToyProfileDetailsAction } from "../store/actions";
+import { TOY_PROFILE_ROUTES } from "../navigation/routes.ts";
 
-type Props = {
-  navigation: IOStackNavigationProp<ToyProfileParamsList, "PROFILE_MAIN">;
-};
+const ProfileHomeScreen = () => {
+  const navigation = useIONavigation();
 
-const ProfileHomeScreen = ({ navigation }: Props) => {
   const dispatch = useDispatch();
 
   const deletePot = useIOSelector(
@@ -47,7 +44,7 @@ const ProfileHomeScreen = ({ navigation }: Props) => {
 
   const onDeleteSwitchChange = (checked: boolean) => {
     if (checked) {
-      navigation.navigate(SETTINGS_ROUTES.PROFILE_WARN);
+      navigation.navigate(TOY_PROFILE_ROUTES.PROFILE_WARN);
     }
   };
 
