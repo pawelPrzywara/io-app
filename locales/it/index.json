@@ -664,7 +664,38 @@
         "email": "Indirizzo email",
         "need_validate": "Da validare",
         "nameSurname": "Nome e cognome",
-        "fiscalCode": "Codice Fiscale"
+        "fiscalCode": "Codice Fiscale",
+        "birthDate" : "Data di nascita"
+      }
+    },
+    "toy" : {
+      "main" : {
+        "email": "Indirizzo email",
+        "nameSurname": "Nome e cognome",
+        "fiscalCode": "Codice Fiscale",
+        "birthDate" : "Data di nascita",
+        "error_none" : "Nessun Profilo Caricato",
+        "deleteState" : "Stato cancellazione profilo"
+      },
+      "warn" : {
+        "header" : "Sei avvisato",
+        "headerTitle" : "Sicuro di voler procedere?",
+        "message" : "Sicuro **sicuro** Sicuro?",
+        "buttons" : {
+          "continue" : "Continua",
+          "cancel" : "Annulla"
+        }
+      },
+      "confirm_delete" : {
+        "header" : "Ecco cosa stai per rimuovere...",
+        "header_deleted" : "Ecco cosa stai per rimuovere...",
+        "deleted" : "Hai richiesto correttamente la cancellazione",
+        "buttons" : {
+          "continue" : "Sono Sicuro",
+          "cancel" : "Annulla",
+          "retry" : "Riprova",
+          "close" : "Chiudi"
+        }
       }
     },
     "security": {
@@ -3772,6 +3803,9 @@
     }
   },
   "features": {
+    "profile" : {
+      "title" : "Profilo"
+    },
     "messages": {
       "pushNotifications": {
         "banner": {

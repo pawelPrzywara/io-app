@@ -64,6 +64,7 @@ import { AUTHENTICATION_ROUTES } from "../../features/authentication/common/navi
 import { SettingsParamsList } from "../../features/settings/common/navigation/params/SettingsParamsList.ts";
 import { SETTINGS_ROUTES } from "../../features/settings/common/navigation/routes.ts";
 import { OnboardingParamsList } from "../../features/onboarding/navigation/params/OnboardingParamsList.ts";
+import { TOY_PROFILE_ROUTES } from "../../features/toyProfile/navigation/routes.ts";
 import { CheckEmailParamsList } from "./CheckEmailParamsList";
 import { MainTabParamsList } from "./MainTabParamsList";
 
@@ -118,6 +119,10 @@ export type AppParamsList = {
   [ITW_ROUTES.MAIN]: NavigatorScreenParams<ItwParamsList>;
   [ITW_REMOTE_ROUTES.MAIN]: NavigatorScreenParams<ItwRemoteParamsList>;
   [SERVICES_ROUTES.SERVICES_HOME]: undefined;
+
+  [TOY_PROFILE_ROUTES.PROFILE_MAIN]: undefined;
+  [TOY_PROFILE_ROUTES.PROFILE_WARN]: undefined;
+  [TOY_PROFILE_ROUTES.PROFILE_CONFIRM_DELETE]: undefined;
 };
 
 /**
