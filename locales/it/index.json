@@ -674,6 +674,7 @@
         "nameSurname": "Nome e cognome",
         "fiscalCode": "Codice Fiscale",
         "birthDate" : "Data di nascita",
+        "error_none" : "Nessun Profilo Caricato",
         "deleteState" : "Stato cancellazione profilo"
       },
       "warn" : {
