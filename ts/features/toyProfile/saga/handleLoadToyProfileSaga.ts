@@ -21,20 +21,21 @@ export function* handleLoadToyProfileSaga(
       getProfile({})
     )) as unknown as SagaCallReturnType<typeof getProfile>;
 
-    if (E.isLeft(resp)) {
-      throw Error(`error: ${resp.left.map(e => e.message).join(", ")}`);
+    if (E.isRight(resp)) {
+      const { status, value } = resp.right;
+
+      if (status === 200) {
+        const payload = value as ToyProfileResponse;
+        yield* put(getToyProfileDetailsAction.success(payload));
+        return O.some(payload);
+      }
+
+      throw new Error(`response status ${status}`);
     }
 
-    if (resp.right.status === 200) {
-      yield* put(
-        getToyProfileDetailsAction.success(
-          resp.right.value as ToyProfileResponse
-        )
-      );
-      return O.some(resp.right.value as ToyProfileResponse);
-    }
+    const messages = resp.left.map(e => e.message).join(", ");
 
-    throw resp ? Error(`response status ${resp.right.status}`) : "No data";
+    throw new Error(`error: ${messages}`);
   } catch (err) {
     // FAILED ACTION
     yield* put(getToyProfileDetailsAction.failure(getNetworkError(err)));
