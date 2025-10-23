@@ -15,12 +15,17 @@ import { ProfileFields } from "../components/ProfileFields.tsx";
 import { getToyProfileDetailsAction } from "../store/actions";
 import { TOY_PROFILE_ROUTES } from "../navigation/routes.ts";
 
+const DELETE_ACTIVE_STATUSES = [
+  UserDataProcessingStatusEnum.PENDING,
+  UserDataProcessingStatusEnum.WIP,
+  UserDataProcessingStatusEnum.CLOSED
+];
+
 const ProfileHomeScreen = () => {
   const navigation = useIONavigation();
-
   const dispatch = useDispatch();
 
-  const deletePot = useIOSelector(
+  const deleteUserDataPot = useIOSelector(
     s => userDataProcessingSelector(s)[UserDataProcessingChoiceEnum.DELETE]
   );
 
@@ -31,18 +36,20 @@ const ProfileHomeScreen = () => {
     );
   }, [dispatch]);
 
-  const delStatus = pot.isSome(deletePot) ? deletePot.value?.status : undefined;
-  const delDisabled =
-    pot.isLoading(deletePot) || pot.isNone(deletePot) || !!delStatus;
-  const delValue =
-    !!delStatus &&
-    [
-      UserDataProcessingStatusEnum.PENDING,
-      UserDataProcessingStatusEnum.WIP,
-      UserDataProcessingStatusEnum.CLOSED
-    ].includes(delStatus);
+  const deleteRequestStatus = pot.isSome(deleteUserDataPot)
+    ? deleteUserDataPot.value?.status
+    : undefined;
 
-  const onDeleteSwitchChange = (checked: boolean) => {
+  const isDeleteSwitchDisabled =
+    pot.isLoading(deleteUserDataPot) ||
+    pot.isNone(deleteUserDataPot) ||
+    !!deleteRequestStatus;
+
+  const isDeleteInProgress =
+    !!deleteRequestStatus &&
+    DELETE_ACTIVE_STATUSES.includes(deleteRequestStatus);
+
+  const handleDeleteSwitchToggle = (checked: boolean) => {
     if (checked) {
       navigation.navigate(TOY_PROFILE_ROUTES.PROFILE_WARN);
     }
@@ -60,12 +67,12 @@ const ProfileHomeScreen = () => {
       <ContentWrapper>
         <ProfileFields />
         <ListItemSwitch
-          disabled={delDisabled}
+          disabled={isDeleteSwitchDisabled}
           icon="message"
-          onSwitchValueChange={onDeleteSwitchChange}
-          isLoading={pot.isLoading(deletePot)}
+          onSwitchValueChange={handleDeleteSwitchToggle}
+          isLoading={pot.isLoading(deleteUserDataPot)}
           label={I18n.t("profile.toy.main.deleteState")}
-          value={delValue}
+          value={isDeleteInProgress}
         />
       </ContentWrapper>
     </IOScrollViewWithLargeHeader>
